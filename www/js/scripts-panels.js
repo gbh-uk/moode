@@ -345,12 +345,12 @@ jQuery(document).ready(function($) { 'use strict';
     		$(function() {
     			$("#top-columns").swipe({
     				swipeLeft:function(event, direction, distance, duration, fingerCount) {
-    					$('#top-columns').animate({left: '-50%'}, 100);
+    					$('#top-columns').animate({left: '-50%'}, 100, updateHeaderControls);
     				}
     		  	});
     			$("#top-columns").swipe({
     				swipeRight:function(event, direction, distance, duration, fingerCount) {
-    					$('#top-columns').animate({left: '0%'}, 100);
+    					$('#top-columns').animate({left: '0%'}, 100, updateHeaderControls);
     				}
     			});
     		});

@@ -1231,3 +1231,14 @@ body.cv .timeline-thm input[type='range']::-webkit-slider-thumb {
 #rb-covers-search #rb-showmore {display:block;width:100%;text-align:center;padding:.5rem 0 0 0;margin:0;cursor:default;}
 #rb-covers-search #rb-showmore button {font-size:.9em;background:var(--btnshade2);border-radius:3em;margin:1em auto;padding:.5em 1.25em .6em 1.25em;line-height:normal;height:auto;width:auto;}
 #rb-covers-search #rb-showmore button:hover {background:var(--btnshade2);} /* Mask hover effect */
+
+/* Library breadcrumbs: clear (x) icon inside the Genres / Artists / Albums header text, one at a time, on the deepest level with a selection */
+.lib-clear {display:none;margin:0 .3rem 0 0;cursor:pointer;opacity:.85;}
+.lib-clear.on {display:inline-block;color:var(--accentxts);opacity:1;}
+.lib-clear:hover {opacity:1;}
+/* Library breadcrumbs: back (<) and forward (>) buttons in the Artists header (mobile only) */
+#artistheader {position:relative;}
+.lib-col-back, .lib-col-fwd {display:none;position:absolute;left:.4rem;top:50%;transform:translateY(-50%);z-index:2;margin:0;padding:.3rem;cursor:pointer;opacity:.85;}
+.lib-col-fwd {left:auto;right:.4rem;}
+.lib-col-back.on, .lib-col-fwd.on {display:block;}
+.lib-col-back:hover, .lib-col-fwd:hover {opacity:1;}

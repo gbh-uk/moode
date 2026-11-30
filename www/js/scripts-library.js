@@ -564,7 +564,50 @@ var renderGenres = function() {
 	renderArtists();
 }
 
+// Library breadcrumbs: clear (x) icons in the Genres / Artists / Albums header text and the < > buttons in the Artists header
+function updateHeaderControls() {
+	// (Re)add the icons since the header text is rewritten when settings load
+	$('#genreheader .lib-heading, #artistheader .lib-heading, #albumheader .lib-heading').each(function() {
+		if ($(this).find('.lib-clear').length == 0) {
+			$(this).prepend('<i class="fa-regular fa-sharp fa-circle-xmark lib-clear"></i>');
+		}
+	});
+
+	// Only one x at a time: on the deepest level that has a selection
+	var albumSelected = LIB.filters.albums.length > 0;
+	var artistsSelected = LIB.filters.artists.length > 0 && !albumSelected;
+	var genresSelected = LIB.filters.genres.length > 0 && LIB.filters.artists.length == 0 && !albumSelected;
+	$('#genreheader .lib-clear').toggleClass('on', genresSelected).attr('title', 'Clear genre selection');
+	$('#artistheader .lib-clear').toggleClass('on', artistsSelected).attr('title', 'Clear artist selection');
+	$('#albumheader .lib-clear').toggleClass('on', albumSelected).attr('title', 'Clear album selection');
+
+	// Mobile: the columns scroll left to show Albums, hiding Genres. Show < to scroll back, > to scroll on.
+	var genresOn = UI.mobile && SESSION.json['library_show_genres'] == 'Yes';
+	var scrolled = genresOn && parseInt($('#top-columns').css('left')) < 0;
+	$('#artistheader .lib-col-back').toggleClass('on', scrolled);
+	$('#artistheader .lib-col-fwd').toggleClass('on', genresOn && !scrolled);
+}
+
+// Clicking an x passes the click to the header text so it does what a header click does
+$('#genreheader, #artistheader, #albumheader').on('click', '.lib-clear', function(e) {
+	e.stopPropagation();
+	$(this).closest('.lib-heading').click();
+});
+
+// Scroll the columns to Albums (same as swiping left)
+$('#artistheader').on('click', '.lib-col-fwd', function(e) {
+	e.stopPropagation();
+	$('#top-columns').animate({left: '-50%'}, 100, updateHeaderControls);
+});
+
+// Scroll the columns back to Genres (same as swiping right)
+$('#artistheader').on('click', '.lib-col-back', function(e) {
+	e.stopPropagation();
+	$('#top-columns').animate({left: '0%'}, 100, updateHeaderControls);
+});
+
 var renderArtists = function() {
+	updateHeaderControls();
 	var output = '';
 
 	for (var i = 0; i < filteredArtists.length; i++) {
@@ -721,6 +764,7 @@ var renderAlbums = function() {
 
 // Render songs
 var renderSongs = function(albumPos) {
+	updateHeaderControls();
 	var output = '';
     var lastAlbum = '';
 	var lastDisc = '';
@@ -978,6 +1022,12 @@ $('#artistheader').on('click', '.lib-heading', function(e) {
 	storeLibPos(UI.libPos);
 	clickedLibItem(e, undefined, LIB.filters.artists, renderArtists);
     setLibMenuAndHeader();
+
+	// Mobile: if a genre is still selected, scroll back to show the Genres column
+	// (the reverse of what clicking an artist does)
+	if (UI.mobile && SESSION.json['library_show_genres'] == 'Yes' && LIB.filters.genres.length && parseInt($('#top-columns').css('left')) < 0) {
+		$('#top-columns').animate({left: '0%'}, 200, updateHeaderControls);
+	}
 });
 
 // Click album or album cover header
@@ -1022,7 +1072,7 @@ $('#artistsList').on('click', '.lib-entry', function(e) {
     LIB.albumClicked = false;
 	clickedLibItem(e, filteredArtists[pos], LIB.filters.artists, renderArtists);
 	if (UI.mobile) {
-		$('#top-columns').animate({left: '-50%'}, 200);
+		$('#top-columns').animate({left: '-50%'}, 200, updateHeaderControls);
 	}
 	setLibMenuAndHeader();
 });
