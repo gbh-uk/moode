@@ -539,6 +539,24 @@ img.coverart {
 .viewswitch .btn.no-icon {padding-left:1rem;}
 #current-tab {font-size:1.1rem;font-weight:600;height:2.75rem;line-height:2.75rem;}
 #current-tab i {font-size:.7rem;margin-left:2px;}
+
+/* Tag view cover size: 20vw, but never so tall that the Play button row is hidden behind the playbar.
+   The bottom row is 50vh high; reserve room for the playbar (5.3rem), stats (2.6rem) and Play/More row (3rem). */
+body {--lib-cover-size:max(6rem, min(calc(20vw - 1rem), calc(50vh - 11.5rem)));}
+
+/* Play / More controls under the album cover art in Tag view */
+.lib-album-actions {display:flex;clear:both;align-items:center;gap:.4rem;padding:.4rem .25rem .25rem .25rem;box-sizing:border-box;width:var(--lib-cover-size);line-height:normal;}
+.lib-album-actions.hide {display:none;}
+.lib-album-actions .lib-act {display:flex;align-items:center;justify-content:center;height:2.25rem;padding:0 .9rem;margin:0;border-radius:1.125rem;
+	background-color:rgba(128,128,128,.3);color:inherit;font-size:1rem;line-height:normal;white-space:nowrap;}
+.lib-album-actions .lib-act:hover {background-color:var(--accentxta);}
+.lib-album-actions .lib-act i {width:auto;margin:0;font-size:.95em;}
+.lib-album-actions .lib-act span {margin-left:.4rem;}
+.lib-album-actions .lib-act-play {flex:1 1 auto;background-color:var(--accentxts);color:#fff;font-weight:600;}
+.lib-album-actions .lib-act-play:hover {background-color:var(--accentxts);filter:brightness(1.15);}
+.lib-album-actions .lib-act-more {padding:0 .75rem;}
+/* The ellipsis hint in the stats line is replaced by the More button */
+#lib-coverart-meta-area #lib-collection-stats-ellipsis {display:none !important;}
 .ui-pnotify {font-size:1.15em;top:33%;left:50%;transform:translate(-50%);box-shadow:0px 2px 10px rgba(50, 50, 50, 0.5)}
 .ui-pnotify .ui-pnotify-shadow {-webkit-box-shadow:none;-moz-box-shadow:none;box-shadow:none;}
 .ui-pnotify-container {background-position:0 0;padding:2em;height: 100%;margin: 0;border-radius:.75em;}
@@ -657,7 +675,7 @@ img.lib-coverart.active {box-shadow:0px 0px .2em .1em var(--accentxts);}
 img.lib-coverart,
 img.lib-artistart {
 	float:left;
-	width:calc(20vw - 1rem);
+	width:var(--lib-cover-size);
 	box-shadow:0px 0px .2em rgba(0,0,0,0.2);
 	border-style:none;
 	border-radius:var(--thm-border-radius);
@@ -1086,7 +1104,7 @@ body.cv .timeline-thm input[type='range']::-webkit-slider-thumb {
 .busy-spinner-btn-rx svg {stroke:var(--adapttext);height:1rem;width:1rem;}
 .busy-spinner-btn-dashboard svg {stroke:var(--adapttext);height:1.5rem;width:1.5rem;}
 .busy-spinner-btn-saved-search svg {stroke:var(--adapttext);height:1.5rem;width:1.5rem;}
-#tagview-text-cover {position:relative;font-size:1.8rem;line-height:1.1em;height:calc(20vw - 1rem);width:calc(20vw - 1rem);background:rgba(64,64,64,.2);box-shadow: 0px 0px .2em rgba(0,0,0,0.2);word-break:break-word;}
+#tagview-text-cover {position:relative;font-size:1.8rem;line-height:1.1em;height:var(--lib-cover-size);width:var(--lib-cover-size);background:rgba(64,64,64,.2);box-shadow: 0px 0px .2em rgba(0,0,0,0.2);word-break:break-word;}
 .plview-text-cover-div {margin:0 .5em;}
 .plview-text-cover {
 	position:relative;

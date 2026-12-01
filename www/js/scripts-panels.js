@@ -493,6 +493,7 @@ jQuery(document).ready(function($) { 'use strict';
 			$('#lib-album').scrollTo(0, 0);
 			$('#lib-coverart-img').html('<a href="#notarget" data-toggle="context" data-target="#context-menu-lib-album">' + '<img class="lib-coverart" ' + 'src="' + DEFAULT_ALBUM_COVER + '"></a>');
             $('#lib-collection-stats, #songsList').html('');
+            $('#lib-album-actions').addClass('hide');
 			UI.libPos[0] = -1;
 			storeLibPos(UI.libPos);
 		}

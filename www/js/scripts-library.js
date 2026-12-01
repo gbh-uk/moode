@@ -584,6 +584,12 @@ var renderArtists = function() {
 	renderAlbums();
 }
 
+// Play button under the cover art. It runs the same handler as the cover art menu item.
+$('#lib-album-actions .lib-act[data-cmd]').click(function(e) {
+    e.preventDefault();
+    $('#context-menu-lib-album a[data-cmd="' + $(this).data('cmd') + '"]').click();
+});
+
 var renderAlbums = function() {
 	var output = '';
 	var output2 = '';
@@ -874,6 +880,7 @@ var renderSongs = function(albumPos) {
             $('.lib-encoded-at-hires-badge, lib-encoded-at-hires-badge-tagview, .lib-encoded-at-text, .lib-encoded-at-rate-badge').text('');
             $('.tag-cover-text').css('transform', 'translateY(0.5em)');
             $('#songsList, #lib-collection-stats').html('');
+            $('#lib-album-actions').addClass('hide');
             $('#lib-coverart-img a, .cover-menu').attr('data-target', '#');
         } else {
     		$('#lib-collection-stats').html(
@@ -882,6 +889,7 @@ var renderSongs = function(albumPos) {
                 + formatLibTotalTime(LIB.totalTime)
                 + '<span id="lib-collection-stats-ellipsis"><i class="fa-regular fa-sharp fa-ellipsis-h"></i></span>'
             );
+            $('#lib-album-actions').removeClass('hide');
         }
 	} else {
 		var album = LIB.filters.genres.length ? LIB.filters.genres : (LIB.filters.artists.length ? LIB.filters.artists : 'Music Library');
@@ -923,6 +931,10 @@ var renderSongs = function(albumPos) {
             + formatLibTotalTime(LIB.totalTime)
             + '<span id="lib-collection-stats-ellipsis"><i class="fa-regular fa-sharp fa-ellipsis-h"></i></span>'
         );
+
+        // Offer Play and the More menu for an artist or genre selection but not for the whole unfiltered collection
+        // (the cover art menu is still available there)
+        $('#lib-album-actions').toggleClass('hide', !(LIB.filters.artists.length || LIB.filters.genres.length));
 	}
 }
 
@@ -1698,6 +1710,10 @@ $('#songsList').on('click', '.lib-album-heading', function(e) {
 
 // Click lib metaarea stats line
 $('#lib-coverart-meta-area').on('click', function(e) {
+    // The Play button acts straight away. There is no menu item click afterwards to clear the highlight
+    if ($(e.target).closest('.lib-act-play').length) {
+        return;
+    }
 	$('#songsList li, #songsList .lib-disc a').removeClass('active');
     $(this).addClass('active');
 });
