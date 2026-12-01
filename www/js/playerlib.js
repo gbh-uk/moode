@@ -1208,6 +1208,8 @@ function disableVolKnob() {
     $('#volumeup, #volumedn, #volumedn-2, #volumeup-2, .volume-display').css('opacity', '.3');
 	$('.volume-display div, #inpsrc-preamp-volume, #multiroom-receiver-volume, .mpd-volume-level').text('0dB');
 	$('.volume-display').css('cursor', 'unset');
+	// Nothing to adjust with a fixed 0dB output so hide the volume buttons in the Playbar and on the Playback page
+	$('#playbar-volume-popup-btn, #togglebtns .volume-popup-btn').addClass('vol-fixed');
 
 	if (UI.mobile) {
 		$('.repeat').show();
@@ -1257,6 +1259,7 @@ function renderUIVol() {
     		disableVolKnob();
     	} else {
             // Software, hardware or null (CamillaDSP)
+            $('#playbar-volume-popup-btn, #togglebtns .volume-popup-btn').removeClass('vol-fixed');
             // If sync is enabled update knob volume for apps that set volume via MPD instead of vol.sh
     		if (SESSION.json['feat_bitmask'] & FEAT_UPNPSYNC) {
     			if (SESSION.json['btactive'] == '0' && SESSION.json['aplactive'] == '0' && SESSION.json['spotactive'] == '0'
@@ -1328,6 +1331,7 @@ function renderUI() {
     		disableVolKnob();
     	} else {
             // Software, hardware, null/CamillaDSP
+            $('#playbar-volume-popup-btn, #togglebtns .volume-popup-btn').removeClass('vol-fixed');
             if (UI.mobile) {
                 $('.volume-popup-btn').show();
             }

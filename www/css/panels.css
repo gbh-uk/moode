@@ -1021,6 +1021,8 @@ body.cv .timeline-thm input[type='range']::-webkit-slider-thumb {
 #playbar-toggles i {font-size:1.1rem;margin-top:1px;}
 #playbar-toggles .coverview i {font-size:.9rem;}
 #playbar-volume-popup-btn {width:2.5rem!important;}
+/* Fixed (0dB) output: nothing to adjust, so no volume button (class set by disableVolKnob) */
+.volume-popup-btn.vol-fixed {display:none !important;}
 .mpd-volume-level {font-size:1.1rem;margin-left:0;}
 #m-radio {background-image:var(--radiobadge);background-position:center center;background-repeat:no-repeat;background-size:contain;width:20%;height:15px;left:50%;transform:translate(-50%, -50%);display:none;}
 #m-radio {position:relative;transform:translate(-50%, 0);margin-top:.5em;}

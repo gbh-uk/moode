@@ -264,6 +264,7 @@ jQuery(document).ready(function($) { 'use strict';
             SESSION.json['volmute'] = '0';
             $.post('command/cfg-table.php?cmd=upd_cfg_system', {'volmute': '0'});
     	} else {
+            $('#playbar-volume-popup-btn, #togglebtns .volume-popup-btn').removeClass('vol-fixed');
     		$('#volume').val(SESSION.json['volknob']);
     		$('#volume-2').val(SESSION.json['volknob']);
     		$('.volume-display').css('opacity', '');
