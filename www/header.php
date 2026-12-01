@@ -239,7 +239,7 @@
 	<!-- PLAYBAR -->
 	<div id="panel-footer" class="btn-group btn-list ui-footer ui-bar-f ui-footer-fixed slidedown" data-position="fixed" data-role="footer" role="banner">
 		<div id="playbar">
-			<div aria-label="Cover" id="playbar-cover"></div>
+			<div aria-label="Cover" id="playbar-cover" title="Show now playing and queue"></div>
 			<div aria-label="First use help" id="playbar-firstuse-help"><div></div></div>
 			<div aria-label="Switch to Playback" id="playbar-switch"><div></div></div>
 			<div id="playbar-controls">
@@ -247,7 +247,7 @@
 				<button aria-label="Play / Pause" class="btn btn-cmd play"><i class="fa-solid fa-sharp fa-play"></i></button>
 				<button aria-label="Next" class="btn btn-cmd next"><i class="fa-solid fa-sharp fa-step-forward"></i></button>
 			</div>
-			<div id="playbar-title">
+			<div id="playbar-title" title="Show now playing and queue">
 				<div id="playbar-currentsong"></div>
 				<div id="playbar-title-line-2">
 					<span id="playbar-currentalbum"></span>
@@ -273,13 +273,15 @@
 				<button class="btn playback-context-menu" data-toggle="context" data-target="#context-menu-playback" class="btn btn-cmd" aria-label="Context Menu"><i class="fa-regular fa-sharp fa-ellipsis-h"></i></button>
 				<button class="btn btn-cmd btn-toggle random" data-cmd="random" aria-label="Random"><i class="fa-regular fa-sharp fa-random"></i></button>
 				<button class="btn btn-cmd btn-toggle hide" id="cv-playqueue-btn" aria-label="Queue"><i class="fa-regular fa-sharp fa-list"></i></button>
-				<button class="btn btn-cmd coverview" aria-label="Cover View"><i class="fa-regular fa-sharp fa-tv"></i></button>
+				<button class="btn btn-cmd coverview" aria-label="Cover View" title="CoverView (full-screen cover art)"><i class="fa-regular fa-sharp fa-tv"></i></button>
 				<button class="btn volume-popup-btn" id="playbar-volume-popup-btn" data-toggle="modal" aria-label="Volume">
 					<i class="fa-solid fa-sharp fa-volume-off"></i>
 					<span class="mpd-volume-level"></span>
 				</button>
 				<button class="btn btn-cmd hide" id="random-album" aria-label="Random Album"><i class="fa-regular fa-sharp fa-dot-circle"></i></button>
 				<button class="btn btn-cmd add-item-to-favorites hide" aria-label="Add To Favorites"><i class="fa-regular fa-sharp fa-heart"></i></button>
+				<!-- Opens the Playback view (cover art and queue) -->
+				<button class="btn" id="playbar-expand" aria-label="Show now playing and queue" title="Show now playing and queue"><span class="expand-label">Now playing</span><i class="fa-solid fa-sharp fa-chevron-right"></i></button>
 			</div>
 		</div>
 	</div>

@@ -149,6 +149,9 @@ body {
 	#playbar-toggles .btn {transition:none;border-radius:50%;padding:1rem .7rem;margin-bottom:0;width:unset;height:unset;line-height:11px;}
 	#playbar-timeline {display:none;}
 	#playbar-toggles .coverview {display:none;}
+	#playbar-toggles #playbar-expand {width:2.7rem;height:2.7rem;}
+	#playback-back {width:2.7rem;height:2.7rem;top:.8rem;left:.75rem;}
+	#playback-panel #playqueue-search {left:4.1rem;}
 	#playbar-toggles .ralbum {display:inline-block;}
 	#playbar-toggles .ralbum svg {height:12px;width:12px;margin-top:2px;}
 	.coverview {display:none;}

@@ -30,6 +30,7 @@
 	<!-- PLAYBACK WITH INTEGRATED QUEUE -->
 	<div id="playback-panel" class="tab-pane">
 		<div class="btnlist btnlist-top btnlist-top-playqueue">
+			<button aria-label="Back to library" title="Back to library" id="playback-back" class="btn"><i class="fa-solid fa-sharp fa-chevron-left"></i><span>Library</span></button>
 			<form id="playqueue-search" method="post" onSubmit="return false;">
 				<div class="input-append">
 					<input id="playqueue-filter" type="text" value="" placeholder="search">
@@ -85,7 +86,7 @@
 						<div class="btn-group">
 							<button class="btn btn-cmd playback-context-menu" data-toggle="context" data-target="#context-menu-playback" aria-label="Context Menu" ><i class="fa-regular fa-sharp fa-ellipsis-h"></i></button>
 							<button class="btn btn-cmd btn-toggle random" data-cmd="random" aria-label="Random"><i class="fa-regular fa-sharp fa-random"></i></button>
-							<button class="btn btn-cmd coverview" aria-label="Cover View"><i class="fa-regular fa-sharp fa-tv"></i></button>
+							<button class="btn btn-cmd coverview" aria-label="Cover View" title="CoverView (full-screen cover art)"><i class="fa-regular fa-sharp fa-tv"></i></button>
 							<button class="btn btn-cmd toggle-song hide" href="#notarget" data-cmd="toggle_song" aria-label="Last track"><i class="fa-regular fa-sharp fa-exchange-alt"></i></button>
 							<button class="btn btn-cmd ralbum"><i class="fa-regular fa-sharp fa-dot-circle" aria-label="Random Album"></i></button>
 							<button class="btn volume-popup-btn hide" data-toggle="modal" aria-label="Volume">
@@ -102,7 +103,7 @@
 					<div id="debug-text"></div>
 					<div class="covers">
 						<div id="playback-firstuse-help"><div></div></div>
-						<div aria-label="Cover Art" id="coverart-url"></div>
+						<div aria-label="Cover Art" id="coverart-url" title="Back to library"></div>
 						<div id="timeline">
 							<div id=timeline-slider>
 								<div class="timeline-bg"></div>

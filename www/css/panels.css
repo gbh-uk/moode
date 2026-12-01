@@ -754,7 +754,8 @@ body.cvpb #panel-footer {display:flex !important;background-color:transparent;ba
 body.cv #panel-header,
 body.cv #viewswitch,
 body.cv #playbar-toggles .coverview,
-body.cv #playbar-cover {display:none !important;}
+body.cv #playbar-cover,
+body.cv #playbar-expand {display:none !important;}
 /*body.cv #playbar-hires-badge {display:none !important;}*/
 body.cv #content .tab-pane.active {visibility:hidden !important;}
 body.cv #playbar-title {font-size:1.4em;}
@@ -1015,6 +1016,29 @@ body.cv .timeline-thm input[type='range']::-webkit-slider-thumb {
 #playbar-controls .prev.active {background:radial-gradient(rgba(128,128,128,.5), transparent);border-radius: 35%;}
 #playbar-switch {position:absolute;height:100%;width:100%;left:0;top:0;text-align:center;font-size:.9em;cursor:pointer;}
 #playbar-switch div {display:none;background-color:var(--textvariant);height:.25rem;width:2rem;margin:.5em auto;border-radius:1em;overflow:hidden;}
+/* Make it obvious that the playbar opens the Playback view (cover art and queue) */
+#playbar-cover {cursor:pointer;}
+#playbar-title:hover {opacity:.8;}
+#playbar-toggles #playbar-expand {display:flex;align-items:center;justify-content:center;padding:0;width:2.1rem;height:2.1rem;border-radius:50%;background-color:rgba(128,128,128,.25);}
+#playbar-toggles #playbar-expand i {font-size:1rem;margin:0;}
+#playbar-toggles #playbar-expand .expand-label {display:none;font-size:.9rem;margin-right:.5rem;white-space:nowrap;}
+@media (min-width:1100px) {
+	#playbar-toggles #playbar-expand {width:auto;padding:0 .9rem;border-radius:1.05rem;}
+	#playbar-toggles #playbar-expand:hover {background-color:var(--accentxta);}
+	#playbar-toggles #playbar-expand .expand-label {display:inline;}
+}
+
+/* Back to library button in the Playback view */
+#playback-back {position:absolute;left:.5rem;top:.325rem;width:2.1rem;height:2.1rem;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background-color:rgba(128,128,128,.25);color:inherit;border-radius:50%;z-index:1005;}
+#playback-back i {font-size:1rem;margin:0;}
+#playback-back span {display:none;margin-left:.5rem;font-size:.9rem;white-space:nowrap;}
+#playback-back:hover {background-color:var(--accentxta);}
+#playback-panel #playqueue-search {left:3.25rem;}
+@media (min-width:1100px) {
+	#playback-back {width:auto;padding:0 .9rem;border-radius:1.05rem;}
+	#playback-back span {display:inline;}
+	#playback-panel #playqueue-search {left:6.75rem;}
+}
 #playbar-toggles {position:absolute;display:flex;flex-wrap:wrap;right:.5rem;top:50%;transform:translate(0, -50%);}
 #playbar-toggles .btn {padding:0;margin:0 0.45rem;height:2.1rem;width:2.1rem;border-radius:50%;}
 #playbar-toggles .btn-primary {color:var(--accentxts);}

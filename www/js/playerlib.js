@@ -4820,7 +4820,7 @@ function storeLibPos(pos) {
 }
 
 // Switch to Library
-$('#coverart-url, #playback-switch').click(function(e){
+$('#coverart-url, #playback-switch, #playback-back').click(function(e){
     // console.log('click cover')
 	if ($('#playback-panel').hasClass('cv')) {
 		e.stopImmediatePropagation();
@@ -4873,7 +4873,7 @@ $('#coverart-url, #playback-switch').click(function(e){
 });
 
 // Switch to Playback
-$('#playbar-switch, #playbar-cover, #playbar-title').click(function(e){
+$('#playbar-switch, #playbar-cover, #playbar-title, #playbar-expand').click(function(e){
     //console.log('click playbar');
     if (GLOBAL.coverViewActive) {
         return;
