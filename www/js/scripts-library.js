@@ -11,8 +11,16 @@ var LIB = {
     totalTime: 0,
     totalSongs: 0,
     artistClicked: '',
+    keepScroll: false,
     filters: {artists: [], genres: [], albums: [],}
 };
+
+// Clearing a selection from a column header leaves the lists where they are instead of scrolling them to the top.
+// This runs before the header click handlers below (the menu header and view changes still reset the scroll).
+$('#genreheader, #artistheader, #albumheader').on('click', '.lib-heading', function(e) {
+    LIB.keepScroll = true;
+    setTimeout(function() {LIB.keepScroll = false;}, 0);
+});
 
 var allGenres = [];
 var allAlbums = [];
@@ -557,7 +565,7 @@ var renderGenres = function() {
 
 	var element = document.getElementById('genresList');
 	element.innerHTML = output;
-	if (UI.libPos[0] == -2) {
+	if (UI.libPos[0] == -2 && !LIB.keepScroll) {
 		$('#lib-genre').scrollTo(0, 200);
 	}
 
@@ -577,7 +585,7 @@ var renderArtists = function() {
 	var element = document.getElementById('artistsList');
 	element.innerHTML = output;
 
-	if (UI.libPos[0] == -2) {
+	if (UI.libPos[0] == -2 && !LIB.keepScroll) {
 		$('#lib-artist').scrollTo(0, 200);
 	}
 
@@ -691,7 +699,7 @@ var renderAlbums = function() {
 	}
 
 	// Headers clicked
-	if (UI.libPos[0] == -2) {
+	if (UI.libPos[0] == -2 && !LIB.keepScroll) {
 		// only scroll the visible list
 		if ($('.tag-view-btn').hasClass('active')) {
 			$('#lib-album').scrollTo(0, 200);
