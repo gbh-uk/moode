@@ -106,6 +106,36 @@ jQuery(document).ready(function($){ 'use strict';
 		}
 	});
 
+	// Changing a setting submits the form and reloads the page, so remember where it was
+	// NOTE: header.php returns to it before the page is shown
+	$('form').on('submit', function(e) {
+		var button = e.originalEvent ? e.originalEvent.submitter : null;
+		var selector = '';
+		var setting = null;
+		if (button && button.name && $(button).closest('#container').length && !$(button).closest('.modal').length) {
+			selector = '#container button[name="' + button.name + '"]';
+			setting = button;
+			while (!setting.getClientRects().length) { // Toggle buttons are hidden so use what is around them
+				setting = setting.parentElement;
+			}
+		}
+		try {
+			sessionStorage.setItem('config_position', JSON.stringify({
+				page: location.pathname + location.search,
+				title: $('h1').first().text(),
+				top: $('#container').scrollTop(),
+				button: selector,
+				buttonIndex: $(selector).index(button),
+				buttonTop: setting ? setting.getBoundingClientRect().top : 0,
+				font: document.body.style.getPropertyValue('--pbfont')
+			}));
+		} catch (e) {} // Storage not available
+	});
+	// A download is also a submit but does not reload the page
+	$('a').click(function() {
+		try {sessionStorage.removeItem('config_position');} catch (e) {}
+	});
+
 	// Display spinner when form submitted
 	$('.btn-submit').click(function() {
 		$('.busy-spinner').show();

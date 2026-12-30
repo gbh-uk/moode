@@ -101,6 +101,49 @@
 		<script src="js/scripts-configs.js" defer></script>
 		<!-- CONFIGBLOCKSECTION_END -->
 		<!-- endbuild -->
+		<!-- After a setting is changed return to the same place, before the page is shown -->
+		<script>
+			(function() {
+				var root = document.documentElement;
+				try {
+					var saved = JSON.parse(sessionStorage.getItem('config_position'));
+					sessionStorage.removeItem('config_position');
+				} catch (e) {} // Storage not available
+				// A form action with a #fragment picks its own position
+				if (!saved || saved.page != location.pathname + location.search || location.hash) {
+					return;
+				}
+				root.style.setProperty('--pbfont', saved.font);
+				root.style.visibility = 'hidden';
+				document.addEventListener('readystatechange', function() {
+					root.style.visibility = '';
+					var container = document.getElementById('container');
+					var title = document.querySelector('h1');
+					// One .php file can render more than one screen
+					if (!container || !title || title.textContent != saved.title) {
+						return;
+					}
+					container.scrollTop = saved.top;
+					var setting = saved.button ? document.querySelectorAll(saved.button)[saved.buttonIndex] : null;
+					while (setting && !setting.getClientRects().length) { // Toggle buttons are hidden so use what is around them
+						setting = setting.parentElement;
+					}
+					if (!setting || !window.ResizeObserver) {
+						return;
+					}
+					// Keep the setting in place while the rest of the page loads, until the user does something
+					var keepInPlace = function() {
+						container.scrollTop += setting.getBoundingClientRect().top - saved.buttonTop;
+					};
+					var observer = new ResizeObserver(keepInPlace);
+					keepInPlace();
+					Array.from(container.children).forEach(function(child) {observer.observe(child);});
+					['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function(type) {
+						window.addEventListener(type, function() {observer.disconnect();}, {once: true, passive: true, capture: true});
+					});
+				}, {once: true});
+			})();
+		</script>
 		<!--endRemoveIf(NOCONFIGSECTION)-->
 
 	<!--removeIf(GENINDEXDEV)-->
